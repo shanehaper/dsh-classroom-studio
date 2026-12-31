@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+*.tgz
+
+# Environment & secrets
+.env
+.env.*
+
+# Local runtime data (never commit personal teaching projects or uploaded assets)
+/projects.json
+/projects.json.lock
+/assets/
+/verification/
+
+# OS / editor / logs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
