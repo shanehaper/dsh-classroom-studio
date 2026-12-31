@@ -1,0 +1,8 @@
+# dsh-classroom-studio bundle patch: contribute the workbench server
+# half into the host composition. Business data lives under
+# dshHomePath('classroom-activity-studio').
+- insert:
+    - id: classroom-studio
+      name: 'dsh-classroom-studio'
+      config:
+        root: !!js dshHomePath('classroom-activity-studio')

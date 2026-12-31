@@ -1,0 +1,63 @@
+{
+  "name": "dsh-classroom-studio",
+  "version": "1.1.2",
+  "description": "DSH课堂活动工作台：输入知识清单、组织形式与版式要求，AI 真实生成可运行的课堂互动活动，支持隔离预览、自然语言修改、版本管理与离线导出",
+  "license": "MIT",
+  "author": "Nick",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shanehaper/dsh-classroom-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shanehaper/dsh-classroom-studio/issues"
+  },
+  "homepage": "https://github.com/shanehaper/dsh-classroom-studio#readme",
+  "type": "module",
+  "main": "dsh/index.js",
+  "exports": {
+    ".": "./dsh/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "dsh",
+    "lib",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-bundle",
+    "dsh-workbench",
+    "desktop-workbench",
+    "classroom",
+    "classroom-activity",
+    "education",
+    "teaching",
+    "interactive-learning",
+    "ai"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-desktop-workbenches"
+      ]
+    }
+  }
+}
