@@ -3,6 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.x-4B6BFB)](https://github.com/deepseek-ai/deepseek-harness)
 [![Version](https://img.shields.io/badge/version-1.1.2-8A5CF6)](./package.json)
+[![在线展示](https://img.shields.io/badge/在线展示-GitHub%20Pages-4d8dff)](https://shanehaper.github.io/dsh-classroom-studio/)
+
+> 🌐 **在线展示网页**：<https://shanehaper.github.io/dsh-classroom-studio/>
 
 面向 **DeepSeek Harness (DSH)** 的一体化 AI 课堂活动设计与生成工作台，服务教师、教学设计人员与教研人员，覆盖全学段全学科。
 

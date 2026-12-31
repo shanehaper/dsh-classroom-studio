@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>课堂活动工作台 · DSH 课堂互动活动 AI 生成工作台</title>
+  <meta name="description" content="面向 DeepSeek Harness (DSH) 的 AI 课堂活动设计与生成工作台：知识清单、组织形式、版式设计、50 种风格，一键生成可离线运行的互动 HTML 课堂活动。" />
+  <meta name="theme-color" content="#0b1224" />
+  <style>
+    :root {
+      --bg: #0a1122;
+      --bg-soft: #101b35;
+      --card: rgba(20, 32, 61, 0.72);
+      --card-solid: #14203d;
+      --line: rgba(120, 150, 220, 0.18);
+      --text: #eef3ff;
+      --muted: #9fb0d3;
+      --blue: #4d8dff;
+      --purple: #8b5cf6;
+      --green: #22c55e;
+      --radius: 16px;
+      --shadow: 0 20px 60px rgba(3, 8, 24, 0.45);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 480px at 12% -5%, rgba(77, 141, 255, 0.20), transparent 60%),
+        radial-gradient(800px 500px at 92% 4%, rgba(139, 92, 246, 0.20), transparent 60%),
+        linear-gradient(180deg, #0b1226 0%, var(--bg) 45%, #0d162b 100%);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 17, 34, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 17px; letter-spacing: 0.3px; }
+    .brand-logo {
+      width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+      font-size: 17px; color: #fff;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-gh {
+      padding: 7px 14px; border: 1px solid rgba(120, 150, 220, 0.35); border-radius: 999px;
+      color: var(--text) !important; background: rgba(255,255,255,0.03);
+    }
+
+    /* Hero */
+    .hero { padding: 76px 0 56px; text-align: center; position: relative; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: rgba(77, 141, 255, 0.11); border: 1px solid rgba(77, 141, 255, 0.3);
+      color: #bcd2ff; font-size: 13px; font-weight: 500;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .hero h1 {
+      margin: 22px 0 14px; font-size: clamp(34px, 5.5vw, 58px); line-height: 1.18; letter-spacing: 1px;
+      background: linear-gradient(95deg, #ffffff 15%, #a9c7ff 55%, #c4b5fd 90%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { max-width: 780px; margin: 0 auto 12px; font-size: clamp(16px, 2vw, 19px); color: #c3d1ef; }
+    .hero p.sub { max-width: 780px; margin: 0 auto; font-size: 14px; color: var(--muted); }
+    .cta { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 11px;
+      font-weight: 600; font-size: 15px; transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+      border: 1px solid var(--line);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(120deg, #3b82f6, #8b5cf6); color: #fff; border-color: transparent;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.38);
+    }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: var(--text); }
+    .btn-ghost:hover { border-color: rgba(120, 150, 220, 0.45); }
+
+    .stats { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .stat {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 12px;
+      backdrop-filter: blur(8px);
+    }
+    .stat b { display: block; font-size: 26px; color: #fff; letter-spacing: .5px; }
+    .stat span { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .sec-head { text-align: center; margin-bottom: 32px; }
+    .sec-head h2 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 34px); letter-spacing: .5px; }
+    .sec-head p { margin: 0 auto; max-width: 700px; color: var(--muted); font-size: 15px; }
+
+    /* Browser frame for GIF */
+    .browser {
+      max-width: 980px; margin: 0 auto; border-radius: 18px; overflow: hidden;
+      background: #0f1830; border: 1px solid rgba(120, 150, 220, 0.28); box-shadow: var(--shadow);
+    }
+    .browser-bar {
+      display: flex; align-items: center; gap: 12px; padding: 12px 18px;
+      background: #172344; border-bottom: 1px solid var(--line);
+    }
+    .lights { display: flex; gap: 7px; }
+    .lights i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .lights i:nth-child(1) { background: #fb7185; }
+    .lights i:nth-child(2) { background: #fbbf24; }
+    .lights i:nth-child(3) { background: #34d399; }
+    .addr {
+      flex: 1; font-size: 12px; color: #aab9dc; background: rgba(8, 14, 30, 0.6); padding: 5px 14px;
+      border-radius: 7px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .tag-offline { font-size: 12px; color: #86efac; white-space: nowrap; }
+    .browser img { width: 100%; background: #0b1326; }
+
+    .demo-notes { max-width: 980px; margin: 20px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .note-chip { background: rgba(20, 32, 61, 0.55); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #c5d3f2; }
+    .note-chip strong { display: block; color: #fff; margin-bottom: 4px; font-size: 14px; }
+
+    /* Gallery */
+    .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 24px; }
+    .tab {
+      cursor: pointer; border: 1px solid var(--line); background: rgba(20, 32, 61, 0.6); color: var(--muted);
+      padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: all .18s ease;
+    }
+    .tab:hover { color: var(--text); border-color: rgba(120, 150, 220, 0.4); }
+    .tab.active {
+      background: linear-gradient(120deg, rgba(59, 130, 246, 0.25), rgba(139, 92, 246, 0.25));
+      color: #fff; border-color: #4d8dff; box-shadow: 0 6px 20px rgba(59, 130, 246, 0.22);
+    }
+    .shot-card {
+      max-width: 1060px; margin: 0 auto; background: var(--card); border: 1px solid rgba(120, 150, 220, 0.25);
+      border-radius: 20px; padding: 16px; box-shadow: var(--shadow);
+    }
+    .shot-card img { width: 100%; border-radius: 12px; cursor: zoom-in; border: 1px solid rgba(255,255,255,0.06); }
+    .shot-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 8px 2px; color: var(--muted); font-size: 14px; }
+    .shot-caption b { color: var(--text); font-size: 15px; margin-right: 10px; }
+    .shot-caption a { color: #8ab8ff; white-space: nowrap; font-size: 13px; }
+
+    /* Features */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+      transition: transform .18s ease, border-color .18s ease; backdrop-filter: blur(8px);
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(77, 141, 255, 0.45); }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; font-size: 21px;
+      background: linear-gradient(135deg, rgba(59,130,246,.2), rgba(139,92,246,.2));
+      border: 1px solid rgba(120,150,220,.25); margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Install */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step {
+      position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px;
+    }
+    .num {
+      width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; font-weight: 700; font-size: 14px; margin-bottom: 14px;
+    }
+    .step h3 { margin: 0 0 8px; font-size: 17px; }
+    .step p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .code {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #0a1224; border: 1px solid rgba(120,150,220,.2); border-radius: 10px; padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: #c4d4ff;
+      overflow-x: auto; margin-top: 10px;
+    }
+    .copy-btn {
+      cursor: pointer; flex-shrink: 0; border: 1px solid rgba(120,150,220,.35); background: rgba(77,141,255,.15);
+      color: #cfe0ff; border-radius: 7px; padding: 4px 10px; font-size: 12px;
+    }
+    .copy-btn:hover { background: rgba(77,141,255,.3); }
+
+    footer {
+      border-top: 1px solid var(--line); margin-top: 40px; padding: 34px 0 44px; color: var(--muted); font-size: 13px;
+      text-align: center;
+    }
+    footer a { color: #9cc2ff; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(3, 7, 18, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 28px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 92vh; max-width: 95vw; border-radius: 10px; box-shadow: 0 30px 90px rgba(0,0,0,.6); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid, .steps, .demo-notes { grid-template-columns: 1fr; }
+      .shot-caption { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><span class="brand-logo">✦</span>课堂活动工作台</a>
+      <nav class="nav-links">
+        <a href="#demo">效果演示</a>
+        <a href="#screenshots">界面预览</a>
+        <a href="#features">核心能力</a>
+        <a href="#install">安装指南</a>
+        <a class="nav-gh" href="https://github.com/shanehaper/dsh-classroom-studio" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <span class="pill"><i class="dot"></i>DeepSeek Harness (DSH) 插件 · MIT 开源</span>
+      <h1>课堂活动工作台<br />让 AI 把知识点变成互动课堂</h1>
+      <p class="lead">面向教师、教学设计人员与教研人员的 AI 课堂活动设计与生成工作台，全学段全学科适用。</p>
+      <p class="sub">Classroom Activity Studio — 输入知识清单与组织形式，真实调用 DSH 模型生成可交互、可离线导出的课堂活动，支持自然语言修改与版本管理。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/shanehaper/dsh-classroom-studio" target="_blank" rel="noopener">★ 在 GitHub 查看源码</a>
+        <a class="btn btn-ghost" href="https://github.com/shanehaper/dsh-classroom-studio/archive/refs/heads/main.zip">⬇ 下载源码 ZIP</a>
+        <a class="btn btn-ghost" href="#install">快速安装指南</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>13 种</b><span>课堂组织形式</span></div>
+        <div class="stat"><b>60+ 类</b><span>互动活动类型</span></div>
+        <div class="stat"><b>50 种</b><span>可区分视觉风格</span></div>
+        <div class="stat"><b>离线 HTML</b><span>双击即可投影运行</span></div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="sec-head">
+        <h2>生成效果演示</h2>
+        <p>下面是由工作台真实生成并导出的独立 HTML 互动课件（「光的反射定律」演示）。导出文件内嵌全部素材，无需网络与服务器，双击即可运行。</p>
+      </div>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <div class="addr">file:///光的反射定律.html — 八年级物理 · 光现象</div>
+          <span class="tag-offline">● 离线可运行</span>
+        </div>
+        <img src="screenshots/demo-generation.gif" alt="生成效果动图：光的反射定律互动课件运行演示" />
+      </div>
+      <div class="demo-notes">
+        <div class="note-chip"><strong>实时光学模拟</strong>拖动滑杆或点击预设角度，反射光线与角度数值实时对称更新。</div>
+        <div class="note-chip"><strong>知识点卡片联动</strong>逐条点击右侧知识卡片，完成本课核心规律小结与反馈。</div>
+        <div class="note-chip"><strong>课堂演示控制</strong>支持暂停/重置、标注开关、折转光屏、音效开关与全屏展示。</div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="sec-head">
+        <h2>界面预览</h2>
+        <p>点击下方标签切换不同设计面板，点击图片可放大查看原图（支持键盘 ← → 切换）。</p>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-idx="0">知识清单</button>
+        <button class="tab" data-idx="1">组织形式</button>
+        <button class="tab" data-idx="2">版式设计</button>
+        <button class="tab" data-idx="3">版面风格</button>
+      </div>
+      <div class="shot-card">
+        <img id="mainShot" src="screenshots/01-knowledge-list.png" alt="知识清单与作品预览" />
+        <div class="shot-caption">
+          <div><b id="shotTitle">知识清单与作品预览</b><span id="shotDesc">单元 / 课题 / 年级 / 教学目标与知识点清单，右侧实时预览生成的互动活动。</span></div>
+          <a id="origLink" href="screenshots/01-knowledge-list.png" target="_blank" rel="noopener">查看原图 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-head">
+        <h2>核心能力</h2>
+        <p>从教学设计输入到课堂现场使用的完整闭环，AI 生成与教师精确控制相结合。</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="icon-box">📋</div><h3>知识清单与文档导入</h3><p>单元、课题、年级、目标与知识点分层填写；支持批量粘贴与 TXT / MD / CSV / DOCX / XLSX 导入。</p></div>
+        <div class="card"><div class="icon-box">🧩</div><h3>组织形式三层联动</h3><p>13 种课堂组织形式 × 15 类 60+ 活动类型 × 17 种交互方式，未选组合由 AI 智能适配。</p></div>
+        <div class="card"><div class="icon-box">🎨</div><h3>版式与 50 种风格</h3><p>布局缩略图、1920×1080 基准字号表、预设色板与自定义颜色，配合 50 种风格库与融合权重。</p></div>
+        <div class="card"><div class="icon-box">✨</div><h3>动效与声音设计</h3><p>11 种动效预设与独立预览画布；背景音、操作音效、反馈音效、语音播报等五大子模块。</p></div>
+        <div class="card"><div class="icon-box">🤖</div><h3>真实生成与自然语言修改</h3><p>调用 DSH 已配置模型流式生成，静态检查与自动修复；AI 修改优先参数化执行，不破坏原有内容。</p></div>
+        <div class="card"><div class="icon-box">📦</div><h3>沙箱预览与多格式导出</h3><p>隔离沙箱即时预览，支持版本管理、模板复用与素材管理；导出 HTML / ZIP / 项目文件 / 提示词。</p></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="sec-head">
+        <h2>三步安装使用</h2>
+        <p>仓库已内置构建好的 lib/client.js，下载安装后无需额外编译。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>获取源码</h3>
+          <p>克隆仓库或直接点击上方「下载源码 ZIP」并解压到本地。</p>
+          <div class="code"><span id="cloneCmd">git clone https://github.com/shanehaper/dsh-classroom-studio.git</span><button class="copy-btn" data-copy="git clone https://github.com/shanehaper/dsh-classroom-studio.git">复制</button></div>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>在 DSH 中安装</h3>
+          <p>环境要求 DeepSeek Harness 0.3.0-rc.2 及以上。打开 DSH「插件」页 →「添加插件」→「添加本地目录」，选择刚才的仓库文件夹。</p>
+          <div class="code"><span>或让 AI 使用 plugin_manager install_bundle 安装该目录</span></div>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>开始创作</h3>
+          <p>在 DSH 顶部工作台切换器中打开「课堂活动工作台」，输入知识点并点击「生成课堂活动」，满意后导出 HTML。</p>
+          <div class="code"><span>也可在会话中直接用 classroom_* 工具操作</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>课堂活动工作台（Classroom Activity Studio）</strong> · 基于 MIT License 开源 · 保留原版权声明 Copyright (c) 2026 Nick</p>
+      <p>本项目数据保存在本机 DSH 目录，仓库不含个人备课数据与 API 密钥 · <a href="https://github.com/shanehaper/dsh-classroom-studio" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="https://github.com/shanehaper/dsh-classroom-studio/issues" target="_blank" rel="noopener">反馈问题</a></p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="查看原图"><img id="lightboxImg" src="" alt="" /></div>
+
+  <script>
+    (function () {
+      var shots = [
+        { src: 'screenshots/01-knowledge-list.png', title: '知识清单与作品预览', desc: '单元 / 课题 / 年级 / 教学目标与知识点清单，右侧实时预览生成的互动活动。' },
+        { src: 'screenshots/02-organization.png', title: '组织形式（三层联动）', desc: '13 种课堂组织形式 × 15 类活动类型 × 17 种交互方式，未选组合由 AI 智能适配。' },
+        { src: 'screenshots/03-layout-design.png', title: '版式设计', desc: '布局缩略图、字体字号、预设色板与自定义颜色，支持设计参数分组锁定。' },
+        { src: 'screenshots/04-style-presets.png', title: '版面风格库', desc: '50 种真实可区分的风格配置（S01–S50），支持搜索、收藏与融合权重。' }
+      ];
+      var current = 0;
+      var mainShot = document.getElementById('mainShot');
+      var shotTitle = document.getElementById('shotTitle');
+      var shotDesc = document.getElementById('shotDesc');
+      var origLink = document.getElementById('origLink');
+      var tabs = document.querySelectorAll('.tab');
+
+      function show(idx) {
+        current = (idx + shots.length) % shots.length;
+        var s = shots[current];
+        mainShot.src = s.src;
+        mainShot.alt = s.title;
+        shotTitle.textContent = s.title;
+        shotDesc.textContent = s.desc;
+        origLink.href = s.src;
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle('active', i === current);
+        }
+      }
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener('click', (function (idx) {
+          return function () { show(idx); };
+        })(i));
+      }
+
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      mainShot.addEventListener('click', function () {
+        lightboxImg.src = shots[current].src;
+        lightboxImg.alt = shots[current].title;
+        lightbox.classList.add('open');
+      });
+      lightbox.addEventListener('click', function () { lightbox.classList.remove('open'); });
+      document.addEventListener('keydown', function (e) {
+        if (lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') lightbox.classList.remove('open');
+          if (e.key === 'ArrowRight') { show(current + 1); lightboxImg.src = shots[current].src; }
+          if (e.key === 'ArrowLeft') { show(current - 1); lightboxImg.src = shots[current].src; }
+          return;
+        }
+        if (e.key === 'ArrowRight' && document.activeElement && document.activeElement.classList.contains('tab')) show(current + 1);
+      });
+
+      var copyBtns = document.querySelectorAll('.copy-btn');
+      for (var j = 0; j < copyBtns.length; j++) {
+        copyBtns[j].addEventListener('click', function () {
+          var btn = this;
+          var text = btn.getAttribute('data-copy');
+          var done = function () { btn.textContent = '已复制'; setTimeout(function () { btn.textContent = '复制'; }, 1600); };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(done);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta); done();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
